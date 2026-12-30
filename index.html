@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0f">
+  <meta name="description" content="Akanksha Bhosale — Software Developer, Flutter & UI Developer portfolio featuring projects, technical skills, internship experience, education, and contact details.">
+  <title>Akanksha Bhosale | Software Developer Portfolio</title>
+
+  <!-- Prevent theme flash before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('akanksha-portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', saved === 'light' ? '#f6f7fb' : '#0b0b0f');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Syne (Display), Plus Jakarta Sans (Body), JetBrains Mono (Code/Labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+</head>
+<body class="intro-lock">
+
+  <!-- ======================================================================
+       Custom Interactive Cursor (desktop fine pointers only)
+       ====================================================================== -->
+  <div class="cursor-layer" id="cursorLayer" data-mode="default" aria-hidden="true">
+    <svg class="cursor-trail-svg" id="cursorTrailSvg">
+      <polyline id="cursorTrailLine" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.38"></polyline>
+    </svg>
+    <div class="cursor-ring" id="cursorRing">
+      <svg class="cursor-web-svg" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="22" cy="22" r="17" stroke-opacity="0.72"></circle>
+        <polygon points="22,6 35.8,14 35.8,30 22,38 8.2,30 8.2,14" stroke-opacity="0.35"></polygon>
+        <line x1="22" y1="2" x2="22" y2="9" stroke-opacity="0.8"></line>
+        <line x1="22" y1="35" x2="22" y2="42" stroke-opacity="0.8"></line>
+        <line x1="2" y1="22" x2="9" y2="22" stroke-opacity="0.8"></line>
+        <line x1="35" y1="22" x2="42" y2="22" stroke-opacity="0.8"></line>
+      </svg>
+      <svg class="cursor-reticle-svg" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.45">
+        <path d="M14 5H5v9M30 5h9v9M39 30v9h-9M14 39H5v-9" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="22" cy="22" r="8" stroke-opacity="0.65" stroke-dasharray="3 3"></circle>
+      </svg>
+    </div>
+    <div class="cursor-dot" id="cursorDot"></div>
+  </div>
+
+  <!-- ======================================================================
+       3D Web Tunnel Intro / Preloader
+       ====================================================================== -->
+  <div class="intro-overlay" id="introOverlay" role="dialog" aria-label="Portfolio introduction">
+    <canvas class="intro-canvas" id="introCanvas" aria-hidden="true"></canvas>
+    <button class="intro-skip" id="introSkip" type="button" data-cursor="interactive">SKIP ↗</button>
+    <div class="intro-center">
+      <div class="intro-emblem" aria-hidden="true">A<span>B</span></div>
+      <p class="intro-kicker">AKANKSHA BHOSALE · PORTFOLIO</p>
+      <h2 class="intro-title">Ideas into <em>interfaces.</em></h2>
+      <div class="intro-bar" aria-hidden="true"><span id="introBarFill"></span></div>
+      <button class="intro-whisper" id="introEnter" type="button" data-cursor="interactive">
+        <span id="introStatus">INITIALIZING WORKSPACE...</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Fixed Right-Edge Vertical Ghost Watermark -->
+  <div class="edge-watermark" aria-hidden="true">AKANKSHA</div>
+
+  <!-- ======================================================================
+       Fixed Navbar
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="container nav-inner">
+      <div class="brand-group">
+        <a href="#hero" class="brand-link" data-cursor="interactive" aria-label="Akanksha Bhosale Home">
+          <span class="brand-avatar">AB</span>
+          <span>Akanksha Bhosale</span>
+        </a>
+        <svg class="brand-web-accent" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <polygon points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5"></polygon>
+          <polygon points="18,9.5 25.5,13.75 25.5,22.25 18,26.5 10.5,22.25 10.5,13.75" stroke-opacity="0.7"></polygon>
+          <line x1="18" y1="3" x2="18" y2="33" stroke-opacity="0.55"></line>
+          <line x1="5" y1="10.5" x2="31" y2="25.5" stroke-opacity="0.55"></line>
+          <line x1="31" y1="10.5" x2="5" y2="25.5" stroke-opacity="0.55"></line>
+        </svg>
+
+        <!-- Hanging interactive ornament (climbs up and drops on click) -->
+        <button class="hanging-charm" id="hangingCharm" type="button" aria-label="Hanging ornament — click to climb up and drop" data-cursor="interactive">
+          <span class="charm-thread"></span>
+          <span class="charm-node">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#about" data-nav="about">About</a>
+        <a href="#skills" data-nav="skills">Skills</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#timeline" data-nav="timeline">Journey</a>
+        <a href="#achievements" data-nav="achievements">Highlights</a>
+        <a href="#contact" data-nav="contact">Let's Talk</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-btn" id="themeToggle" type="button" aria-label="Switch color theme" aria-pressed="false" data-cursor="interactive">
+          <!-- Sun icon shown in dark mode -->
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon shown in light mode -->
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="nav-cta" data-cursor="interactive">
+          Get in Touch
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7M7 7h10v10"></path>
+          </svg>
+        </a>
+
+        <!-- Hexagonal Web Mobile Menu Button -->
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg id="menuIconOpen" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7" stroke-opacity="0.45"></polygon>
+            <line x1="7" y1="9" x2="17" y2="9"></line>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+            <line x1="7" y1="15" x2="17" y2="15"></line>
+          </svg>
+          <svg id="menuIconClose" style="display:none" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7" stroke-opacity="0.45"></polygon>
+            <line x1="9" y1="9" x2="15" y2="15"></line>
+            <line x1="15" y1="9" x2="9" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#about">About <span>01</span></a>
+    <a href="#skills">Skills <span>02</span></a>
+    <a href="#projects">Projects <span>03</span></a>
+    <a href="#timeline">Journey <span>04</span></a>
+    <a href="#achievements">Highlights <span>05</span></a>
+    <a href="#contact">Let's Talk <span>06</span></a>
+    <div class="mobile-drawer-footer">
+      <a href="assets/Akanksha_Bhosale_Resume.pdf" download="Akanksha_Bhosale_Resume.pdf" class="btn btn-primary" style="flex:1;padding:12px 16px;border-bottom:0;font-family:var(--font-body);font-size:0.88rem;justify-content:center;">Download Resume</a>
+      <a href="#contact" class="btn btn-glass" style="flex:1;padding:12px 16px;border-bottom:0;font-family:var(--font-body);font-size:0.88rem;justify-content:center;">Get in Touch</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ====================================================================
+         HERO SECTION (No personal image here — kinetic 3D web canvas + console)
+         ==================================================================== -->
+    <section class="hero" id="hero">
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="fog fog-purple" aria-hidden="true"></div>
+      <div class="fog fog-teal" aria-hidden="true"></div>
+      <div class="fog fog-crimson" aria-hidden="true"></div>
+      <p class="hero-watermark" aria-hidden="true">AKANKSHA</p>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow hero-anim d1">
+            <span class="status-pill"><span class="pulse-dot"></span> Open to learning &amp; software developer roles</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-line-mask"><span class="hero-name-line hero-reveal-line d1">Akanksha</span></span>
+            <span class="hero-line-mask"><span class="hero-name-line hero-reveal-line d2">Bhosale</span></span>
+          </h1>
+
+          <p class="hero-role hero-anim d3">
+            Software Developer | <span id="rotatingRole">Flutter &amp; Dart</span> | Web &amp; Database Systems
+          </p>
+
+          <p class="hero-desc hero-anim d4">
+            I craft thoughtful user interfaces and practical web &amp; mobile applications with clean structure and curiosity. Currently growing as an <strong>SDE Intern at Quivonex Solutions Pvt. Ltd.</strong>, Satara.
+          </p>
+
+          <div class="hero-actions hero-anim d5">
+            <a href="#projects" class="btn btn-primary" data-cursor="interactive">
+              View My Work
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 7l10 10M17 7v10H7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-glass" data-cursor="interactive">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              Let's Talk
+            </a>
+            <a href="assets/Akanksha_Bhosale_Resume.pdf" download="Akanksha_Bhosale_Resume.pdf" class="btn btn-glass" data-cursor="interactive">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Resume
+            </a>
+            <button type="button" class="btn btn-mono" id="replayIntroBtn" data-cursor="interactive">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              Replay
+            </button>
+          </div>
+
+          <div class="hero-meta hero-anim d6">
+            <a href="https://github.com/akankshabhosale2006-gif" target="_blank" rel="noreferrer" data-cursor="interactive">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+              GitHub
+            </a>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <a href="https://www.linkedin.com/in/akanksha-bhosale-b14ba93a2" target="_blank" rel="noreferrer" data-cursor="interactive">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect width="4" height="12" x="2" y="9"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              LinkedIn
+            </a>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Satara, Maharashtra, India
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Interactive Developer Console (3D tilt + parallax shards) -->
+        <div class="hero-visual hero-anim d4" id="heroVisual">
+          <div class="hero-back-glow" aria-hidden="true"></div>
+          <svg class="hero-shard shard-a" data-parallax="18" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <polygon points="32,4 58,20 58,44 32,60 6,44 6,20" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.55"></polygon>
+            <polygon points="32,16 46,24 46,40 32,48 18,40 18,24" stroke="currentColor" stroke-width="1" stroke-opacity="0.35"></polygon>
+          </svg>
+          <svg class="hero-shard shard-b" data-parallax="-22" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect x="10" y="10" width="28" height="28" rx="6" transform="rotate(18 24 24)" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.5"></rect>
+            <circle cx="24" cy="24" r="3" fill="currentColor" fill-opacity="0.65"></circle>
+          </svg>
+          <svg class="hero-shard shard-c" data-parallax="14" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <path d="M22 4L40 36H4L22 4Z" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.45"></path>
+          </svg>
+
+          <div class="hero-console" id="heroConsole" data-cursor="target">
+            <div class="console-head">
+              <div class="console-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span>akanksha@portfolio: ~</span>
+              <span>local</span>
+            </div>
+            <div class="console-body">
+              <div class="cmd-row"><span class="cmd-prompt">→</span><span>whoami</span></div>
+              <p class="cmd-out"><strong>Akanksha Bhosale</strong></p>
+
+              <div class="cmd-row"><span class="cmd-prompt">→</span><span>cat role.txt</span></div>
+              <p class="cmd-out">Software Developer · <strong>SDE Intern</strong></p>
+
+              <div class="cmd-row"><span class="cmd-prompt">→</span><span>show --toolkit</span></div>
+              <div class="cmd-chips">
+                <span>Flutter</span>
+                <span>Dart</span>
+                <span>PHP</span>
+                <span>MySQL</span>
+                <span>HTML/CSS</span>
+                <span>REST API</span>
+              </div>
+
+              <div class="cmd-row"><span class="cmd-prompt">→</span><span>status --now</span></div>
+              <p class="cmd-out" style="margin-bottom:0">
+                <span class="pulse-dot" style="display:inline-block;margin-right:7px;vertical-align:1px;"></span>
+                Learning, building &amp; shipping<span class="cmd-caret"></span>
+              </p>
+            </div>
+            <div class="console-foot">
+              <span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>
+                main
+              </span>
+              <span>CGPA 9.66 · KBPU</span>
+            </div>
+          </div>
+
+          <div class="float-badge badge-top" aria-hidden="true">
+            <span class="fb-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg>
+            </span>
+            <span><b>Flutter &amp; Dart</b><small>App UI &amp; APIs</small></span>
+          </div>
+
+          <div class="float-badge badge-bottom" aria-hidden="true">
+            <span class="fb-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            </span>
+            <span><b>Quivonex Solutions</b><small>SDE Intern · Satara</small></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-dissolve" aria-hidden="true"></div>
+      <a href="#about" class="hero-scroll" data-cursor="interactive">SCROLL</a>
+    </section>
+
+    <!-- ====================================================================
+         01 / ABOUT ME (12-column Bento Grid + Personal Photo Frame + IST Clock)
+         ==================================================================== -->
+    <section class="section section-about" id="about">
+      <div class="section-atmosphere" aria-hidden="true">
+        <div class="swing-line"></div>
+        <div class="section-glow pos-left"></div>
+        <svg class="corner-web corner-web-tl" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="1">
+          <line x1="0" y1="0" x2="180" y2="38"></line>
+          <line x1="0" y1="0" x2="152" y2="112"></line>
+          <line x1="0" y1="0" x2="96" y2="162"></line>
+          <line x1="0" y1="0" x2="34" y2="180"></line>
+          <path d="M48 10 Q42 28 38 30 Q26 42 24 44 Q12 48 9 50" stroke-opacity="0.7"></path>
+          <path d="M96 20 Q84 52 78 58 Q56 78 52 84 Q24 94 18 98" stroke-opacity="0.55"></path>
+          <path d="M148 32 Q128 80 120 90 Q86 122 80 132 Q38 144 28 152" stroke-opacity="0.35"></path>
+        </svg>
+        <svg class="corner-web corner-web-tr" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="1">
+          <line x1="0" y1="0" x2="180" y2="38"></line>
+          <line x1="0" y1="0" x2="152" y2="112"></line>
+          <line x1="0" y1="0" x2="96" y2="162"></line>
+          <line x1="0" y1="0" x2="34" y2="180"></line>
+          <path d="M48 10 Q42 28 38 30 Q26 42 24 44 Q12 48 9 50" stroke-opacity="0.7"></path>
+          <path d="M96 20 Q84 52 78 58 Q56 78 52 84 Q24 94 18 98" stroke-opacity="0.55"></path>
+          <path d="M148 32 Q128 80 120 90 Q86 122 80 132 Q38 144 28 152" stroke-opacity="0.35"></path>
+        </svg>
+        <span class="silk-thread silk-left"><i class="dew d-teal"></i><i class="silk-tip"></i></span>
+        <span class="silk-thread silk-right"><i class="dew d-violet"></i><i class="silk-tip"></i></span>
+      </div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-bg-word" aria-hidden="true">ABOUT</span>
+          <span class="section-eyebrow">01 / ABOUT ME</span>
+          <h2 class="section-title">Curious mind. Practical builder.</h2>
+          <p class="section-sub">Clean code, clear user experiences, steady debugging, and learning something meaningful every day.</p>
+        </div>
+
+        <div class="about-bento">
+          <!-- Left Column: Animated Portrait Frame + Live Local Time -->
+          <div class="about-left">
+            <div class="portrait-card-outer reveal delay-1" data-cursor="target">
+              <div class="portrait-card-inner">
+                <div class="portrait-art" id="portraitContainer">
+                  <div class="portrait-art-grid" aria-hidden="true"></div>
+                  <div class="portrait-monogram-ring" id="portraitFallback">
+                    <span class="portrait-monogram-text">AB</span>
+                  </div>
+                  <div class="portrait-curtain" aria-hidden="true"></div>
+                  <!-- Optional real portrait preview injected here when user drops/chooses a photo -->
+                </div>
+                <div class="portrait-caption">
+                  <div>
+                    <strong>Akanksha Bhosale</strong>
+                    <small>B.Sc. CA · SDE Intern</small>
+                  </div>
+                  <div class="portrait-caption-actions">
+                    <button type="button" class="photo-reset-btn" id="portraitResetBtn" title="Remove custom photo" hidden data-cursor="interactive">Reset</button>
+                    <label class="photo-upload-hint" for="portraitFileInput" title="Preview your personal photo in this frame" data-cursor="interactive">
+                      + Add Photo
+                    </label>
+                  </div>
+                  <input type="file" id="portraitFileInput" accept="image/*" class="sr-only">
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card time-card reveal delay-2">
+              <span class="time-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </span>
+              <div class="time-meta">
+                <small>Local Time · IST</small>
+                <strong class="live-clock" id="liveClock">--:--:-- -- IST</strong>
+                <p>Satara, Maharashtra, India<br>KBPU · CGPA 9.66</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Developer Narrative -->
+          <div class="about-right">
+            <article class="glass-card narrative-card reveal delay-2">
+              <div class="narrative-head">
+                <span class="narrative-label">Developer Narrative</span>
+                <span class="status-pill"><span class="pulse-dot"></span> SDE Intern @ Quivonex</span>
+              </div>
+
+              <p class="narrative-lead">
+                I am pursuing a <strong>Bachelor of Science in Computer Application</strong> at Karamveer Bhaurao Patil University, Satara, maintaining a <strong>9.66 CGPA</strong> while building real-world foundations in software, web, and database development.
+              </p>
+              <p class="narrative-body">
+                I enjoy understanding how applications work behind the scenes, refining user interfaces, debugging issues methodically, and collaborating with teammates to turn requirements into reliable, user-friendly software. Right now I am deepening my practical experience through Flutter UI, app navigation, and GET / POST API integration.
+              </p>
+
+              <div class="narrative-divider" aria-hidden="true"></div>
+
+              <h3 class="mini-journey-title">My Journey</h3>
+              <div class="mini-journey">
+                <div class="mini-step">
+                  <span class="year-pill">Feb 2024</span>
+                  <span>Higher Secondary (XII) — YCIS, Satara (65.67%)</span>
+                </div>
+                <div class="mini-step">
+                  <span class="year-pill">Aug 2024</span>
+                  <span>Started B.Sc. Computer Application at KBPU, Satara</span>
+                </div>
+                <div class="mini-step">
+                  <span class="year-pill">Projects</span>
+                  <span>Built EcoSwap — Waste Exchange Platform (PHP/MySQL)</span>
+                </div>
+                <div class="mini-step">
+                  <span class="year-pill">Now</span>
+                  <span>SDE Intern at Quivonex Solutions Pvt. Ltd., Satara</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Bottom 3 Pillars -->
+          <div class="about-pillars">
+            <div class="glass-card pillar-card reveal delay-1">
+              <span class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg>
+              </span>
+              <div>
+                <h3>Flutter &amp; UI Development</h3>
+                <p>Building clean screens, smooth navigation flows, and responsive layouts with Flutter and Dart.</p>
+              </div>
+            </div>
+
+            <div class="glass-card pillar-card reveal delay-2">
+              <span class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </span>
+              <div>
+                <h3>Web Applications &amp; CMS</h3>
+                <p>Crafting structured responsive sites with HTML5, CSS3, Tailwind CSS, PHP, WordPress, and Elementor.</p>
+              </div>
+            </div>
+
+            <div class="glass-card pillar-card reveal delay-3">
+              <span class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path></svg>
+              </span>
+              <div>
+                <h3>Databases &amp; APIs</h3>
+                <p>Working with MySQL, SQL, CRUD workflows, and GET / POST API integration for data-driven features.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Tilted Diagonal Marquee Strip 1 (Teal)
+         ==================================================================== -->
+    <div class="marquee-outer" aria-hidden="true">
+      <div class="marquee-wrap tilt-left">
+        <div class="marquee-track">
+          <span>Flutter &amp; Dart</span><i></i><span>Clean UI</span><i></i><span>PHP &amp; MySQL</span><i></i><span>REST APIs</span><i></i><span>Responsive Web</span><i></i><span>WordPress</span><i></i><span>Problem Solving</span><i></i>
+          <span>Flutter &amp; Dart</span><i></i><span>Clean UI</span><i></i><span>PHP &amp; MySQL</span><i></i><span>REST APIs</span><i></i><span>Responsive Web</span><i></i><span>WordPress</span><i></i><span>Problem Solving</span><i></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         02 / TECHNICAL SKILLS (Filter Tabs + Draggable SVG Node Web + Cards)
+         ==================================================================== -->
+    <section class="section" id="skills">
+      <div class="section-atmosphere" aria-hidden="true">
+        <div class="swing-line"></div>
+        <div class="section-glow pos-right"></div>
+        <svg class="corner-web corner-web-tl" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="1">
+          <line x1="0" y1="0" x2="180" y2="38"></line>
+          <line x1="0" y1="0" x2="152" y2="112"></line>
+          <line x1="0" y1="0" x2="96" y2="162"></line>
+          <line x1="0" y1="0" x2="34" y2="180"></line>
+          <path d="M48 10 Q42 28 38 30 Q26 42 24 44 Q12 48 9 50" stroke-opacity="0.7"></path>
+          <path d="M96 20 Q84 52 78 58 Q56 78 52 84 Q24 94 18 98" stroke-opacity="0.55"></path>
+        </svg>
+        <svg class="corner-web corner-web-tr" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="1">
+          <line x1="0" y1="0" x2="180" y2="38"></line>
+          <line x1="0" y1="0" x2="152" y2="112"></line>
+          <line x1="0" y1="0" x2="96" y2="162"></line>
+          <line x1="0" y1="0" x2="34" y2="180"></line>
+          <path d="M48 10 Q42 28 38 30 Q26 42 24 44 Q12 48 9 50" stroke-opacity="0.7"></path>
+          <path d="M96 20 Q84 52 78 58 Q56 78 52 84 Q24 94 18 98" stroke-opacity="0.55"></path>
+        </svg>
+        <span class="silk-thread silk-left"><i class="dew d-violet"></i><i class="silk-tip"></i></span>
+        <span class="silk-thread silk-right"><i class="dew d-teal"></i><i class="silk-tip"></i></span>
+      </div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-bg-word" aria-hidden="true">SKILLS</span>
+          <span class="section-eyebrow">02 / TECHNICAL SKILLS</span>
+          <h2 class="section-title">Tools, stacks &amp; foundations.</h2>
+          <p class="section-sub">Filter by category or drag the nodes in the interactive skills web to explore my toolkit.</p>
+        </div>
+
+        <div class="skills-tabs reveal delay-1" role="tablist" aria-label="Filter skills by category">
+          <button class="skill-tab is-active" data-filter="all" role="tab" aria-selected="true" data-cursor="interactive">All</button>
+          <button class="skill-tab" data-filter="programming" role="tab" aria-selected="false" data-cursor="interactive">Programming</button>
+          <button class="skill-tab" data-filter="web" role="tab" aria-selected="false" data-cursor="interactive">Web Dev</button>
+          <button class="skill-tab" data-filter="app" role="tab" aria-selected="false" data-cursor="interactive">App Dev</button>
+          <button class="skill-tab" data-filter="database" role="tab" aria-selected="false" data-cursor="interactive">Database</button>
+          <button class="skill-tab" data-filter="cms" role="tab" aria-selected="false" data-cursor="interactive">CMS &amp; Tools</button>
+        </div>
+
+        <div class="skills-layout">
+          <!-- Interactive Draggable Pentagon Node Web (hidden <= 820px) -->
+          <div class="glass-card skills-web-card reveal delay-1" data-cursor="target">
+            <div class="skills-web-head">
+              <span>INTERACTIVE SKILLS WEB</span>
+              <span style="color:var(--teal);">Drag nodes · Click to filter</span>
+            </div>
+            <div class="skills-web-stage" id="skillsWebStage">
+              <svg class="skills-web-svg" id="skillsWebSvg" aria-hidden="true"></svg>
+              <div class="web-hub">STACK</div>
+              <button type="button" class="web-node" data-node="programming" data-x="50" data-y="16">Programming</button>
+              <button type="button" class="web-node" data-node="web" data-x="84" data-y="40">Web Dev</button>
+              <button type="button" class="web-node" data-node="app" data-x="72" data-y="82">App Dev</button>
+              <button type="button" class="web-node" data-node="database" data-x="28" data-y="82">Database</button>
+              <button type="button" class="web-node" data-node="cms" data-x="16" data-y="40">CMS &amp; Tools</button>
+            </div>
+          </div>
+
+          <!-- Skill Category Cards Grid -->
+          <div class="skills-grid" id="skillsGrid">
+            <article class="glass-card skill-cat-card reveal delay-1" data-category="programming">
+              <div class="skill-cat-head">
+                <span class="skill-cat-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                </span>
+                <div>
+                  <h3>Programming</h3>
+                  <small>6 languages</small>
+                </div>
+              </div>
+              <div class="skill-pills">
+                <span class="skill-pill">C</span>
+                <span class="skill-pill">C++</span>
+                <span class="skill-pill">Java</span>
+                <span class="skill-pill">Python</span>
+                <span class="skill-pill">PHP</span>
+                <span class="skill-pill">JavaScript</span>
+              </div>
+            </article>
+
+            <article class="glass-card skill-cat-card reveal delay-2" data-category="web">
+              <div class="skill-cat-head">
+                <span class="skill-cat-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
+                </span>
+                <div>
+                  <h3>Web Development</h3>
+                  <small>Frontend UI</small>
+                </div>
+              </div>
+              <div class="skill-pills">
+                <span class="skill-pill">HTML5</span>
+                <span class="skill-pill">CSS3</span>
+                <span class="skill-pill">Tailwind CSS</span>
+                <span class="skill-pill">Responsive UI</span>
+              </div>
+            </article>
+
+            <article class="glass-card skill-cat-card reveal delay-2" data-category="app">
+              <div class="skill-cat-head">
+                <span class="skill-cat-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg>
+                </span>
+                <div>
+                  <h3>App Development</h3>
+                  <small>Mobile &amp; APIs</small>
+                </div>
+              </div>
+              <div class="skill-pills">
+                <span class="skill-pill">Flutter</span>
+                <span class="skill-pill">Dart</span>
+                <span class="skill-pill">UI Development</span>
+                <span class="skill-pill">Navigation</span>
+                <span class="skill-pill">GET / POST API</span>
+              </div>
+            </article>
+
+            <article class="glass-card skill-cat-card reveal delay-3" data-category="database">
+              <div class="skill-cat-head">
+                <span class="skill-cat-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path></svg>
+                </span>
+                <div>
+                  <h3>Database &amp; Backend</h3>
+                  <small>Data &amp; logic</small>
+                </div>
+              </div>
+              <div class="skill-pills">
+                <span class="skill-pill">MySQL</span>
+                <span class="skill-pill">SQL</span>
+                <span class="skill-pill">PHP</span>
+                <span class="skill-pill">CRUD</span>
+                <span class="skill-pill">XAMPP</span>
+              </div>
+            </article>
+
+            <article class="glass-card skill-cat-card reveal delay-3" data-category="cms">
+              <div class="skill-cat-head">
+                <span class="skill-cat-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                </span>
+                <div>
+                  <h3>CMS &amp; Web Tools</h3>
+                  <small>Design &amp; SEO</small>
+                </div>
+              </div>
+              <div class="skill-pills">
+                <span class="skill-pill">WordPress</span>
+                <span class="skill-pill">Elementor</span>
+                <span class="skill-pill">Themes &amp; Plugins</span>
+                <span class="skill-pill">Basic SEO</span>
+              </div>
+            </article>
+
+            <article class="glass-card skill-cat-card reveal delay-4" data-category="cms">
+              <div class="skill-cat-head">
+                <span class="skill-cat-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>
+                </span>
+                <div>
+                  <h3>Tools &amp; Strengths</h3>
+                  <small>Workflow &amp; soft skills</small>
+                </div>
+              </div>
+              <div class="skill-pills">
+                <span class="skill-pill">Git</span>
+                <span class="skill-pill">GitHub</span>
+                <span class="skill-pill">Debugging</span>
+                <span class="skill-pill">Communication</span>
+                <span class="skill-pill">Adaptability</span>
+                <span class="skill-pill">Team Collaboration</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03 / SELECTED WORK (Horizontal Carousel + Halftone + Pop Badge + Modal)
+         ==================================================================== -->
+    <section class="section" id="projects">
+      <div class="section-atmosphere" aria-hidden="true">
+        <div class="swing-line"></div>
+        <div class="section-glow pos-left"></div>
+        <svg class="corner-web corner-web-tl" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="1">
+          <line x1="0" y1="0" x2="180" y2="38"></line>
+          <line x1="0" y1="0" x2="152" y2="112"></line>
+          <line x1="0" y1="0" x2="96" y2="162"></line>
+          <line x1="0" y1="0" x2="34" y2="180"></line>
+          <path d="M48 10 Q42 28 38 30 Q26 42 24 44 Q12 48 9 50" stroke-opacity="0.7"></path>
+          <path d="M96 20 Q84 52 78 58 Q56 78 52 84 Q24 94 18 98" stroke-opacity="0.55"></path>
+        </svg>
+        <svg class="corner-web corner-web-tr" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="1">
+          <line x1="0" y1="0" x2="180" y2="38"></line>
+          <line x1="0" y1="0" x2="152" y2="112"></line>
+          <line x1="0" y1="0" x2="96" y2="162"></line>
+          <line x1="0" y1="0" x2="34" y2="180"></line>
+          <path d="M48 10 Q42 28 38 30 Q26 42 24 44 Q12 48 9 50" stroke-opacity="0.7"></path>
+          <path d="M96 20 Q84 52 78 58 Q56 78 52 84 Q24 94 18 98" stroke-opacity="0.55"></path>
+        </svg>
+        <span class="silk-thread silk-left"><i class="dew d-teal"></i><i class="silk-tip"></i></span>
+        <span class="silk-thread silk-right"><i class="dew d-violet"></i><i class="silk-tip"></i></span>
+      </div>
+
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <span class="section-bg-word" aria-hidden="true">WORK</span>
+            <span class="section-eyebrow">03 / SELECTED WORK</span>
+            <h2 class="section-title">Built to solve real problems.</h2>
+            <p class="section-sub">Academic and practical projects from my development journey, crafted with clean layouts and structured logic.</p>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-btn" id="projPrev" type="button" aria-label="Scroll projects left" data-cursor="interactive">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+            </button>
+            <button class="carousel-btn" id="projNext" type="button" aria-label="Scroll projects right" data-cursor="interactive">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="projects-track" id="projectsTrack">
+          <!-- Project 1: EcoSwap -->
+          <article class="project-card reveal delay-1" data-cursor="target">
+            <span class="project-pop-badge" aria-hidden="true">THWIP!</span>
+            <div class="project-thumb">
+              <div class="project-mockup mockup-ecoswap" aria-hidden="true">
+                <div class="mock-browser">
+                  <div class="mock-bar"><i></i><i></i><i></i><span>ecoswap.local / marketplace</span></div>
+                  <div class="mock-ui">
+                    <div class="mock-hero-line">
+                      <span class="mock-logo"><span class="mock-logo-dot"></span> EcoSwap</span>
+                      <span class="mock-badge-mini">Auth + CRUD</span>
+                    </div>
+                    <div class="mock-search">Search recyclable paper, plastic, metal...</div>
+                    <div class="mock-cards">
+                      <div class="mock-mini-card"><b>Listings</b><small>Buy &amp; Sell</small></div>
+                      <div class="mock-mini-card"><b>Search</b><small>Filter Fast</small></div>
+                      <div class="mock-mini-card"><b>MySQL</b><small>PHP Backend</small></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="project-index">01 / Featured · Web Application</span>
+              <h3>EcoSwap — Waste Exchange Platform</h3>
+              <p>A web platform helping people buy, sell, and exchange recyclable waste materials with authentication, listings, search, and detail views.</p>
+              <div class="project-stack">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>PHP</span>
+                <span>MySQL</span>
+                <span>XAMPP</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="project-link" data-project="ecoswap" data-cursor="interactive">
+                  Case Study
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+                </button>
+                <a href="https://github.com/akankshabhosale2006-gif" target="_blank" rel="noreferrer" class="project-link secondary" data-cursor="interactive">
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- End Card: More on GitHub -->
+          <article class="project-card project-archive-card reveal delay-2" data-accent="purple" data-cursor="target">
+            <div class="archive-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+            </div>
+            <h3>More Coming Soon</h3>
+            <p>Explore my repositories, practice builds, and ongoing Flutter &amp; web experiments on GitHub.</p>
+            <a href="https://github.com/akankshabhosale2006-gif" target="_blank" rel="noreferrer" class="btn btn-glass" data-cursor="interactive">
+              Visit GitHub
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Tilted Diagonal Marquee Strip 2 (Purple / Crimson)
+         ==================================================================== -->
+    <div class="marquee-outer" aria-hidden="true">
+      <div class="marquee-wrap tilt-right" data-accent="purple">
+        <div class="marquee-track track-reverse">
+          <span>Flutter</span><i></i><span>Dart</span><i></i><span>Python</span><i></i><span>Java</span><i></i><span>C++</span><i></i><span>PHP</span><i></i><span>MySQL</span><i></i><span>HTML5</span><i></i><span>CSS3</span><i></i><span>Tailwind CSS</span><i></i><span>JavaScript</span><i></i><span>WordPress</span><i></i><span>Elementor</span><i></i><span>Git &amp; GitHub</span><i></i>
+          <span>Flutter</span><i></i><span>Dart</span><i></i><span>Python</span><i></i><span>Java</span><i></i><span>C++</span><i></i><span>PHP</span><i></i><span>MySQL</span><i></i><span>HTML5</span><i></i><span>CSS3</span><i></i><span>Tailwind CSS</span><i></i><span>JavaScript</span><i></i><span>WordPress</span><i></i><span>Elementor</span><i></i><span>Git &amp; GitHub</span><i></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         04 / EXPERIENCE & EDUCATION (Scroll-Linked Dual Timeline)
+         ==================================================================== -->
+    <section class="section" id="timeline">
+      <div class="section-atmosphere" aria-hidden="true">
+        <div class="swing-line"></div>
+        <div class="section-glow pos-right"></div>
+        <svg class="corner-web corner-web-tl" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="1">
+          <line x1="0" y1="0" x2="180" y2="38"></line>
+          <line x1="0" y1="0" x2="152" y2="112"></line>
+          <line x1="0" y1="0" x2="96" y2="162"></line>
+          <path d="M48 10 Q42 28 38 30 Q26 42 24 44" stroke-opacity="0.7"></path>
+          <path d="M96 20 Q84 52 78 58 Q56 78 52 84" stroke-opacity="0.5"></path>
+        </svg>
+        <svg class="corner-web corner-web-tr" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="1">
+          <line x1="0" y1="0" x2="180" y2="38"></line>
+          <line x1="0" y1="0" x2="152" y2="112"></line>
+          <line x1="0" y1="0" x2="96" y2="162"></line>
+          <path d="M48 10 Q42 28 38 30 Q26 42 24 44" stroke-opacity="0.7"></path>
+          <path d="M96 20 Q84 52 78 58 Q56 78 52 84" stroke-opacity="0.5"></path>
+        </svg>
+        <span class="silk-thread silk-left"><i class="dew d-teal"></i><i class="silk-tip"></i></span>
+        <span class="silk-thread silk-right"><i class="dew d-violet"></i><i class="silk-tip"></i></span>
+      </div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-bg-word" aria-hidden="true">JOURNEY</span>
+          <span class="section-eyebrow">04 / EXPERIENCE &amp; EDUCATION</span>
+          <h2 class="section-title">My learning &amp; work timeline.</h2>
+          <p class="section-sub">Hands-on software internship growth paired with strong academic foundations in Computer Application.</p>
+        </div>
+
+        <div class="timeline-grid">
+          <!-- Left Column: Experience (Teal track) -->
+          <div class="timeline-col reveal delay-1">
+            <div class="timeline-col-head">
+              <span class="timeline-col-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+              </span>
+              <h3>Experience</h3>
+            </div>
+
+            <div class="timeline-list" data-timeline="exp">
+              <span class="timeline-track-bg" aria-hidden="true"></span>
+              <span class="timeline-track-fill" aria-hidden="true"><span class="timeline-bead"></span></span>
+
+              <article class="timeline-entry">
+                <span class="timeline-date">CURRENT · SATARA</span>
+                <h4>Software Development Engineer Intern (SDE Intern)</h4>
+                <p class="timeline-org">Quivonex Solutions Pvt. Ltd.</p>
+                <ul class="timeline-bullets">
+                  <li>Building practical software development experience in a real team workflow.</li>
+                  <li>Strengthening skills in Flutter UI development and app navigation.</li>
+                  <li>Working with GET / POST API integration and clean debugging practices.</li>
+                </ul>
+                <div class="timeline-tags">
+                  <span>Flutter</span>
+                  <span>Dart</span>
+                  <span>UI Dev</span>
+                  <span>GET / POST API</span>
+                </div>
+              </article>
+
+              <article class="timeline-entry">
+                <span class="timeline-date">ONGOING FOCUS</span>
+                <h4>Growing as a Software Developer</h4>
+                <p class="timeline-org">Continuous Practice &amp; Learning</p>
+                <p>Deepening confidence in responsive interfaces, structured problem solving, version control with Git &amp; GitHub, and collaborative project workflows.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right Column: Education (Violet track) -->
+          <div class="timeline-col is-edu reveal delay-2">
+            <div class="timeline-col-head">
+              <span class="timeline-col-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+              </span>
+              <h3>Education</h3>
+            </div>
+
+            <div class="timeline-list" data-timeline="edu">
+              <span class="timeline-track-bg" aria-hidden="true"></span>
+              <span class="timeline-track-fill" aria-hidden="true"><span class="timeline-bead"></span></span>
+
+              <article class="timeline-entry">
+                <span class="timeline-date">AUG 2024 — PRESENT</span>
+                <h4>Bachelor of Science in Computer Application</h4>
+                <p class="timeline-org">Karamveer Bhaurao Patil University, Satara</p>
+                <p>Focusing on programming languages, web development, database management systems, and practical software projects.</p>
+                <div class="timeline-tags">
+                  <span>CGPA · 9.66</span>
+                </div>
+              </article>
+
+              <article class="timeline-entry">
+                <span class="timeline-date">FEB 2024</span>
+                <h4>Higher Secondary (Class XII)</h4>
+                <p class="timeline-org">Yashwantrao Chavan Institute of Science, Satara</p>
+                <p>Shivaji University, Kolhapur board.</p>
+                <div class="timeline-tags">
+                  <span>65.67%</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         05 / HIGHLIGHTS & ACHIEVEMENTS (Spotlight Card + Resume Highlights)
+         ==================================================================== -->
+    <section class="section" id="achievements">
+      <div class="section-atmosphere" aria-hidden="true">
+        <div class="swing-line"></div>
+        <div class="section-glow pos-left"></div>
+        <svg class="corner-web corner-web-tl" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="1">
+          <line x1="0" y1="0" x2="180" y2="38"></line>
+          <line x1="0" y1="0" x2="152" y2="112"></line>
+          <line x1="0" y1="0" x2="96" y2="162"></line>
+          <path d="M48 10 Q42 28 38 30 Q26 42 24 44" stroke-opacity="0.7"></path>
+          <path d="M96 20 Q84 52 78 58 Q56 78 52 84" stroke-opacity="0.5"></path>
+        </svg>
+        <svg class="corner-web corner-web-tr" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="1">
+          <line x1="0" y1="0" x2="180" y2="38"></line>
+          <line x1="0" y1="0" x2="152" y2="112"></line>
+          <line x1="0" y1="0" x2="96" y2="162"></line>
+          <path d="M48 10 Q42 28 38 30 Q26 42 24 44" stroke-opacity="0.7"></path>
+          <path d="M96 20 Q84 52 78 58 Q56 78 52 84" stroke-opacity="0.5"></path>
+        </svg>
+        <span class="silk-thread silk-left"><i class="dew d-violet"></i><i class="silk-tip"></i></span>
+        <span class="silk-thread silk-right"><i class="dew d-teal"></i><i class="silk-tip"></i></span>
+      </div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-bg-word" aria-hidden="true">HIGHLIGHTS</span>
+          <span class="section-eyebrow">05 / HIGHLIGHTS &amp; ACHIEVEMENTS</span>
+          <h2 class="section-title">Consistency, curiosity &amp; milestones.</h2>
+          <p class="section-sub">Key academic strengths and milestones reflected in my resume and ongoing engineering work.</p>
+        </div>
+
+        <article class="spotlight-card reveal delay-1" data-cursor="target">
+          <div class="spotlight-content">
+            <div class="spotlight-chips">
+              <span class="status-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
+                Academic Excellence
+              </span>
+              <span class="chip-muted">Aug 2024 – Present</span>
+              <span class="chip-muted">KBPU, Satara</span>
+            </div>
+            <h3>CGPA 9.66 — B.Sc. Computer Application</h3>
+            <p class="spotlight-org">Karamveer Bhaurao Patil University, Satara</p>
+            <ul class="check-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Demonstrated strong performance in programming, database management, and web development coursework.</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Actively participated in technical workshops, seminars, and college learning activities.</span>
+              </li>
+            </ul>
+          </div>
+          <a href="assets/Akanksha_Bhosale_Resume.pdf" target="_blank" rel="noreferrer" class="btn btn-primary" data-cursor="interactive">
+            View Resume
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+          </a>
+        </article>
+
+        <div class="highlights-grid">
+          <article class="glass-card highlight-card reveal delay-1">
+            <div class="highlight-top">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </span>
+              <span class="highlight-tag">Coursework</span>
+            </div>
+            <h4>Programming &amp; DBMS</h4>
+            <p>Strong academic foundations across C, C++, Java, Python, PHP, SQL, and MySQL database design.</p>
+          </article>
+
+          <article class="glass-card highlight-card reveal delay-2">
+            <div class="highlight-top">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </span>
+              <span class="highlight-tag">Community</span>
+            </div>
+            <h4>Workshops &amp; Seminars</h4>
+            <p>Regularly engaging in technical workshops, seminars, and peer-driven college learning activities.</p>
+          </article>
+
+          <article class="glass-card highlight-card reveal delay-3">
+            <div class="highlight-top">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+              </span>
+              <span class="highlight-tag">Hands-on</span>
+            </div>
+            <h4>Industry Internship</h4>
+            <p>Applying classroom knowledge in a real software environment as an SDE Intern at Quivonex Solutions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         06 / LET'S TALK (Contact Stack + Tabbed Interactive Form)
+         ==================================================================== -->
+    <section class="section" id="contact">
+      <div class="section-atmosphere" aria-hidden="true">
+        <div class="swing-line"></div>
+        <div class="section-glow pos-right"></div>
+        <svg class="corner-web corner-web-tl" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="1">
+          <line x1="0" y1="0" x2="180" y2="38"></line>
+          <line x1="0" y1="0" x2="152" y2="112"></line>
+          <line x1="0" y1="0" x2="96" y2="162"></line>
+          <path d="M48 10 Q42 28 38 30 Q26 42 24 44" stroke-opacity="0.7"></path>
+          <path d="M96 20 Q84 52 78 58 Q56 78 52 84" stroke-opacity="0.5"></path>
+        </svg>
+        <svg class="corner-web corner-web-tr" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="1">
+          <line x1="0" y1="0" x2="180" y2="38"></line>
+          <line x1="0" y1="0" x2="152" y2="112"></line>
+          <line x1="0" y1="0" x2="96" y2="162"></line>
+          <path d="M48 10 Q42 28 38 30 Q26 42 24 44" stroke-opacity="0.7"></path>
+          <path d="M96 20 Q84 52 78 58 Q56 78 52 84" stroke-opacity="0.5"></path>
+        </svg>
+        <span class="silk-thread silk-left"><i class="dew d-teal"></i><i class="silk-tip"></i></span>
+        <span class="silk-thread silk-right"><i class="dew d-violet"></i><i class="silk-tip"></i></span>
+      </div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-bg-word" aria-hidden="true">CONTACT</span>
+          <span class="section-eyebrow">06 / LET'S TALK</span>
+          <h2 class="section-title">Start a conversation.</h2>
+          <p class="section-sub">Open to internships, learning opportunities, collaborations, and software developer roles.</p>
+          <div style="margin-top:1.1rem;">
+            <span class="status-pill"><span class="pulse-dot"></span> Available to connect &amp; collaborate</span>
+          </div>
+        </div>
+
+        <div class="contact-layout">
+          <!-- Left Info Stack -->
+          <div class="contact-info-stack reveal delay-1">
+            <div class="glass-card info-card">
+              <span class="info-card-label">Direct Email</span>
+              <div class="email-row">
+                <a href="mailto:akankshabhosale2006@gmail.com" data-cursor="interactive">akankshabhosale2006@gmail.com</a>
+                <button type="button" class="copy-btn" id="copyEmailBtn" data-cursor="interactive">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="glass-card info-card">
+              <span class="info-card-label">Phone</span>
+              <div class="email-row">
+                <a href="tel:+918208686488" data-cursor="interactive">+91 8208686488</a>
+                <span class="chip-muted">Satara, IN</span>
+              </div>
+            </div>
+
+            <div class="glass-card info-card">
+              <span class="info-card-label">What I Work On</span>
+              <div class="build-pills">
+                <span>Flutter UI</span>
+                <span>Responsive Websites</span>
+                <span>PHP &amp; MySQL Apps</span>
+                <span>WordPress Sites</span>
+              </div>
+            </div>
+
+            <div class="social-duo">
+              <a href="https://www.linkedin.com/in/akanksha-bhosale-b14ba93a2" target="_blank" rel="noreferrer" class="glass-card social-mini-card" data-cursor="interactive">
+                <span class="social-mini-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                </span>
+                <span><b>LinkedIn</b><small>Connect professionally</small></span>
+              </a>
+
+              <a href="https://github.com/akankshabhosale2006-gif" target="_blank" rel="noreferrer" class="glass-card social-mini-card" data-cursor="interactive">
+                <span class="social-mini-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                </span>
+                <span><b>GitHub</b><small>View repositories</small></span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive Form -->
+          <form class="glass-card contact-form-card reveal delay-2" id="contactForm">
+            <div class="mode-switch" role="tablist" aria-label="Message type">
+              <button type="button" class="mode-btn is-active" data-mode="opportunity" role="tab" aria-selected="true" data-cursor="interactive">Role / Project Inquiry</button>
+              <button type="button" class="mode-btn" data-mode="hello" role="tab" aria-selected="false" data-cursor="interactive">Just Say Hello</button>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="cName">Your Name</label>
+                <input id="cName" name="name" type="text" required placeholder="e.g. Riya Kulkarni">
+              </div>
+              <div class="form-field">
+                <label for="cEmail">Email Address</label>
+                <input id="cEmail" name="email" type="email" required placeholder="you@example.com">
+              </div>
+            </div>
+
+            <div class="form-field" id="topicField">
+              <label for="cTopic">Inquiry Type</label>
+              <select id="cTopic" name="topic">
+                <option value="Software Development Role">Software Development Role / Internship</option>
+                <option value="Website / WordPress Project">Website / WordPress Project</option>
+                <option value="Flutter App Collaboration">Flutter App Collaboration</option>
+                <option value="General Networking">General Networking</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="cMessage">Message</label>
+              <textarea id="cMessage" name="message" required placeholder="Share a bit about the role, project, or idea..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;" data-cursor="interactive">
+              Send Message
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+
+            <p class="form-footer-note">Submitting opens your default email app pre-filled with your message to <strong>akankshabhosale2006@gmail.com</strong>.</p>
+            <div class="form-feedback" id="formFeedback" role="status">Your email draft has been prepared!</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Footer
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-badge">AB</span>
+        <div>
+          <strong>Akanksha Bhosale</strong>
+          <small>Software Developer · Satara, Maharashtra · © <span id="yearNow"></span></small>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <a href="mailto:akankshabhosale2006@gmail.com" class="icon-btn" aria-label="Email" data-cursor="interactive">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+        </a>
+        <a href="https://github.com/akankshabhosale2006-gif" target="_blank" rel="noreferrer" class="icon-btn" aria-label="GitHub" data-cursor="interactive">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/akanksha-bhosale-b14ba93a2" target="_blank" rel="noreferrer" class="icon-btn" aria-label="LinkedIn" data-cursor="interactive">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        </a>
+        <a href="#hero" class="top-btn" data-cursor="interactive">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Project Case Study Modal
+       ====================================================================== -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <span class="section-eyebrow" id="modalCategory" style="margin-bottom:0.2rem;">Project</span>
+          <h3 id="modalTitle">Project Title</h3>
+        </div>
+        <button type="button" class="icon-btn" id="modalCloseBtn" aria-label="Close modal" data-cursor="interactive">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <ul class="check-list" id="modalHighlights"></ul>
+      <div class="project-stack" id="modalStack" style="margin-top:1.35rem;margin-bottom:0;"></div>
+      <div class="modal-actions">
+        <a id="modalGithub" href="https://github.com/akankshabhosale2006-gif" target="_blank" rel="noreferrer" class="btn btn-primary" data-cursor="interactive">
+          View GitHub Profile
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+        </a>
+        <button type="button" class="btn btn-glass" id="modalDismissBtn" data-cursor="interactive">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
