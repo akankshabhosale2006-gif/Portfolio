@@ -573,19 +573,14 @@
     });
   }
 
-   
   /* ------------------------------------------------------------------------
-     7. About: Live IST Clock & Permanent Profile Photo
+     7. About: Live IST Clock & Optional Personal Portrait Preview
      ------------------------------------------------------------------------ */
-
   const clockEl = document.getElementById('liveClock');
-
   function tickClock() {
     if (!clockEl) return;
-
     try {
       const now = new Date();
-
       const formatted = new Intl.DateTimeFormat('en-IN', {
         timeZone: 'Asia/Kolkata',
         hour: '2-digit',
@@ -593,58 +588,104 @@
         second: '2-digit',
         hour12: true
       }).format(now);
-
       clockEl.textContent = `${formatted.toUpperCase()} IST`;
     } catch (e) {
       clockEl.textContent = new Date().toLocaleTimeString();
     }
   }
-
   tickClock();
   setInterval(tickClock, 1000);
 
-  // Permanent Profile Photo
-  const portraitContainer =
-    document.getElementById('portraitContainer');
+  const portraitContainer = document.getElementById('portraitContainer');
+  const portraitFallback = document.getElementById('portraitFallback');
+  const portraitFileInput = document.getElementById('portraitFileInput');
+  const portraitResetBtn = document.getElementById('portraitResetBtn');
+  const DEFAULT_PORTRAIT = 'assets/akanksha-profile.png';
 
-  const portraitFallback =
-    document.getElementById('portraitFallback');
-
-  function setPortraitImage(src) {
+  function markPortraitLoaded(loaded) {
     if (!portraitContainer) return;
-
-    let img = portraitContainer.querySelector('img.profile-photo');
-
-    if (!img) {
-      img = document.createElement('img');
-
-      img.className = 'profile-photo';
-      img.alt = 'Akanksha Bhosale - Developer Portrait';
-
-      portraitContainer.appendChild(img);
-    }
-
-    img.onload = () => {
-      if (portraitFallback) {
-        portraitFallback.style.opacity = '0';
-      }
-    };
-
-    img.onerror = () => {
-      console.error('Profile photo loading failed:', src);
-
-      if (portraitFallback) {
-        portraitFallback.style.opacity = '1';
-      }
-    };
-
-    img.src = src;
+    portraitContainer.classList.toggle('has-photo', loaded);
+    if (portraitFallback) portraitFallback.style.opacity = loaded ? '0' : '1';
   }
 
-  // Load photo from GitHub assets folder
-  setPortraitImage('assets/akanksha-profile.jpg');
+  function setPortraitImage(src, isCustom) {
+    if (!portraitContainer) return;
+    let img = portraitContainer.querySelector('img');
+    if (!img) {
+      img = document.createElement('img');
+      img.alt = 'Akanksha Bhosale — Developer Portrait';
+      img.decoding = 'async';
+      const curtain = portraitContainer.querySelector('.portrait-curtain');
+      if (curtain) portraitContainer.insertBefore(img, curtain);
+      else portraitContainer.appendChild(img);
+    }
+    img.alt = 'Akanksha Bhosale — Developer Portrait';
+    img.onerror = function onPortraitError() {
+      if (img.getAttribute('src') !== DEFAULT_PORTRAIT) {
+        img.src = DEFAULT_PORTRAIT;
+        if (portraitResetBtn) portraitResetBtn.hidden = true;
+        return;
+      }
+      img.remove();
+      markPortraitLoaded(false);
+      if (portraitResetBtn) portraitResetBtn.hidden = true;
+    };
+    img.onload = function onPortraitLoad() {
+      markPortraitLoaded(true);
+    };
+    const currentSrc = img.getAttribute('src');
+    if (currentSrc !== src) {
+      img.src = src;
+    } else if (img.complete && img.naturalWidth === 0) {
+      img.dispatchEvent(new Event('error'));
+      return;
+    }
+    markPortraitLoaded(true);
+    if (portraitResetBtn) portraitResetBtn.hidden = !isCustom;
+  }
 
-  
+  function clearPortraitImage() {
+    try { localStorage.removeItem(PHOTO_KEY); } catch (e) {}
+    if (portraitFileInput) portraitFileInput.value = '';
+    setPortraitImage(DEFAULT_PORTRAIT, false);
+    showToast('Portrait reset to profile photo');
+  }
+
+  if (portraitResetBtn) {
+    portraitResetBtn.addEventListener('click', clearPortraitImage);
+  }
+
+  try {
+    const savedPhoto = localStorage.getItem(PHOTO_KEY);
+    if (savedPhoto && savedPhoto.startsWith('data:image/')) {
+      setPortraitImage(savedPhoto, true);
+    } else {
+      setPortraitImage(DEFAULT_PORTRAIT, false);
+    }
+  } catch (e) {
+    setPortraitImage(DEFAULT_PORTRAIT, false);
+  }
+
+  if (portraitFileInput) {
+    portraitFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === 'string') {
+          setPortraitImage(reader.result, true);
+          try {
+            if (reader.result.length < 1800000) {
+              localStorage.setItem(PHOTO_KEY, reader.result);
+            }
+          } catch (err) {}
+          showToast('Portrait updated in About section');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   /* ------------------------------------------------------------------------
      8. Scroll Reveal Observers (Sections & Staggered Elements)
      ------------------------------------------------------------------------ */
