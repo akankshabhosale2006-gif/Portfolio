@@ -3710,3 +3710,13 @@ html[data-theme="light"] .corner-web {
     display: none !important;
   }
 }
+
+/* Developer Portrait Image Position */
+.portrait-art img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+
+
+
