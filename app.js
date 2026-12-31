@@ -573,14 +573,19 @@
     });
   }
 
+   
   /* ------------------------------------------------------------------------
-     7. About: Live IST Clock & Optional Personal Portrait Preview
+     7. About: Live IST Clock & Permanent Profile Photo
      ------------------------------------------------------------------------ */
+
   const clockEl = document.getElementById('liveClock');
+
   function tickClock() {
     if (!clockEl) return;
+
     try {
       const now = new Date();
+
       const formatted = new Intl.DateTimeFormat('en-IN', {
         timeZone: 'Asia/Kolkata',
         hour: '2-digit',
@@ -588,74 +593,58 @@
         second: '2-digit',
         hour12: true
       }).format(now);
+
       clockEl.textContent = `${formatted.toUpperCase()} IST`;
     } catch (e) {
       clockEl.textContent = new Date().toLocaleTimeString();
     }
   }
+
   tickClock();
   setInterval(tickClock, 1000);
 
-  const portraitContainer = document.getElementById('portraitContainer');
-  const portraitFallback = document.getElementById('portraitFallback');
-  const portraitFileInput = document.getElementById('portraitFileInput');
-  const portraitResetBtn = document.getElementById('portraitResetBtn');
+  // Permanent Profile Photo
+  const portraitContainer =
+    document.getElementById('portraitContainer');
+
+  const portraitFallback =
+    document.getElementById('portraitFallback');
 
   function setPortraitImage(src) {
     if (!portraitContainer) return;
-    let img = portraitContainer.querySelector('img');
+
+    let img = portraitContainer.querySelector('img.profile-photo');
+
     if (!img) {
       img = document.createElement('img');
-      img.alt = 'Akanksha Bhosale — Developer Portrait';
+
+      img.className = 'profile-photo';
+      img.alt = 'Akanksha Bhosale - Developer Portrait';
+
       portraitContainer.appendChild(img);
     }
+
+    img.onload = () => {
+      if (portraitFallback) {
+        portraitFallback.style.opacity = '0';
+      }
+    };
+
+    img.onerror = () => {
+      console.error('Profile photo loading failed:', src);
+
+      if (portraitFallback) {
+        portraitFallback.style.opacity = '1';
+      }
+    };
+
     img.src = src;
-    if (portraitFallback) portraitFallback.style.opacity = '0';
-    if (portraitResetBtn) portraitResetBtn.hidden = false;
   }
 
-  function clearPortraitImage() {
-    if (!portraitContainer) return;
-    const img = portraitContainer.querySelector('img');
-    if (img) img.remove();
-    if (portraitFallback) portraitFallback.style.opacity = '1';
-    if (portraitResetBtn) portraitResetBtn.hidden = true;
-    try { localStorage.removeItem(PHOTO_KEY); } catch (e) {}
-    if (portraitFileInput) portraitFileInput.value = '';
-    showToast('Portrait reset to monogram');
-  }
+  // Load photo from GitHub assets folder
+  setPortraitImage('assets/akanksha-profile.jpg');
 
-  if (portraitResetBtn) {
-    portraitResetBtn.addEventListener('click', clearPortraitImage);
-  }
-
-  try {
-    const savedPhoto = localStorage.getItem(PHOTO_KEY);
-    if (savedPhoto && savedPhoto.startsWith('data:image/')) {
-      setPortraitImage(savedPhoto);
-    }
-  } catch (e) {}
-
-  if (portraitFileInput) {
-    portraitFileInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === 'string') {
-          setPortraitImage(reader.result);
-          try {
-            if (reader.result.length < 1800000) {
-              localStorage.setItem(PHOTO_KEY, reader.result);
-            }
-          } catch (err) {}
-          showToast('Portrait updated in About section');
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
+  
   /* ------------------------------------------------------------------------
      8. Scroll Reveal Observers (Sections & Staggered Elements)
      ------------------------------------------------------------------------ */
